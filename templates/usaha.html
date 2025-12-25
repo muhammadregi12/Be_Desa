@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 210mm;
+            min-height: 227mm;
+            margin: 0 auto;
+            padding: 15mm 20mm;
+            font-family: "Times New Roman", serif;
+            font-size: 15px;
+            color: #000;
+            box-sizing: border-box;
+        }
+
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .logo-box {
+            width: 70px;
+            vertical-align: middle;
+        }
+
+        .logo-box img {
+            width: 65px;
+            height: auto;
+        }
+
+        .instansi {
+            letter-spacing: 1px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .instansi h2 {
+            margin: 2px 0;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .instansi h3 {
+            margin: 2px 0;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .alamat {
+            margin-top: 3px;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .garis-tebal {
+            border-bottom: 3px solid #000;
+            margin-top: 8px;
+        }
+
+        .garis-tipis {
+            border-bottom: 1px solid #000;
+            margin-top: 1px;
+        }
+
+        .judul-surat {
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            text-decoration: underline;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+
+        .nomor-surat {
+            text-align: center;
+            margin-top: 3px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        table.data-diri {
+            width: 100%;
+            font-size: 15px;
+            border-collapse: collapse;
+        }
+
+        table.data-diri tr td {
+            padding: 3px 0;
+            vertical-align: top;
+        }
+
+        table.data-diri tr td:first-child {
+            width: 160px;
+        }
+
+        .paragraf {
+            text-align: justify;
+            line-height: 1.4;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .tanda-tangan {
+            width: 100%;
+            text-align: right;
+            margin-top: 40px;
+            font-size: 11px;
+        }
+
+        .ttd-space {
+            height: 50px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <table class="header-table">
+        <tr>
+            <td class="logo-box">
+                <img src="data:image/png;base64,{{logoBase64}}" width="65">
+            </td>
+            <td class="instansi">
+                <h2>PEMERINTAH KABUPATEN BANDUNG</h2>
+                <h3>KECAMATAN CIWIDEY</h3>
+                <h3>DESA SUKAWENING</h3>
+                <p class="alamat">Jl. CADAS BODAS NO. 1 SUKAWENING CIWIDEY TLP. 022 85924365 E-MAIL:SKW.DESA@GMAIL.COM </p>
+            </td>
+        </tr>
+    </table>
+
+    <div class="garis-tebal"></div>
+    <div class="garis-tipis"></div>
+
+    <div class="judul-surat">SURAT KETERANGAN USAHA</div>
+    <div class="nomor-surat">Nomor : {{nomorSurat}}</div>
+
+    <p class="paragraf">
+        Yang bertanda tangan di bawah ini Kepala Desa Sukawening Kecamatan Ciwidey Kabupaten Bandung menerangkan dengan sebenarnya bahwa :
+    </p>
+
+    <table class="data-diri">
+        <tr><td>Nama</td><td>: <b>{{dataWarga.name}}</b></td></tr>
+        <tr><td>Tempat Tanggal Lahir</td><td>: {{dataWarga.tempat_lahir}}, {{dataWarga.tgl_lahir_formatted}}</td></tr>
+        <tr><td>NIK</td><td>: {{dataWarga.nik}}</td></tr>
+        <tr><td>Kewarganegaraan</td><td>: {{dataWarga.kewarganegaraan}}</td></tr>
+        <tr><td>Jenis Kelamin</td><td>: {{dataWarga.jns_kelamin}}</td></tr>
+        <tr><td>Agama</td><td>: {{dataWarga.agama}}</td></tr>
+        <tr><td>Pendidikan</td><td>: {{dataWarga.pendidikan}}</td></tr>
+        <tr><td>Pekerjaan</td><td>: {{dataWarga.pekerjaan}}</td></tr>
+        <tr><td>Alamat</td><td>: {{dataWarga.alamat}}</td></tr>
+    </table>
+
+    <p class="paragraf">
+        Adalah benar penduduk yang berdomisili di {{dataWarga.alamat}}
+    </p>
+
+
+    <p class="paragraf">
+        Berdasarkan pengamatan kami bahwa orang tersebut diatas adalah benar memiliki usaha {{dataAyah.jenisUsaha}} dengan nama usaha {{dataAyah.namaUsaha}} di wilayah {{dataAyah.alamatUsaha}}
+    </p>
+
+    <p class="paragraf">
+        Adapun surat keterangan ini diberikan untuk kelengkapan persyaratan {{dataSurat.keperluan}}.
+    </p>
+
+    <p class="paragraf">
+        Demikian surat keterangan usaha ini dibuat dengan sebenarnya dan diberikan kepada yang bersangkutan 
+        untuk dapat dipergunakan sebagaimana mestinya.
+    </p>
+
+    <div class="tanda-tangan">
+        Sukawening, {{tanggalSekarang}}<br>
+        <b>P.J. Kepala Desa Sukawening</b>
+        <div class="ttd-space"></div>
+        <b>{{ttd}}</b><br>
+        NIP. 19901231 201705 2 005
+    </div>
+
+</body>
+</html>
